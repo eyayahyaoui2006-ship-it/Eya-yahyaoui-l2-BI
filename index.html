@@ -3,21 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Eya Yahyaoui – TP Programmation Web</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <header>
-      <h1>Eya Yahyaoui</h1>
-      <p>Filière : L2_BI_ESEN La Manouba</p>
+      <h1>Ma To-Do List</h1>
+      <p id="compteur">0 tâche restante</p>
     </header>
+
     <main>
-      <section class="carte">
-        <h2>Mes projets</h2>
-        <ul>
-          <li><a href="todo-list/index.html">Application To-Do List</a></li>
-        </ul>
+      <form id="form-tache" class="form-tache">
+        <label for="champ-tache" class="cache">Nouvelle tâche</label>
+        <input
+          type="text"
+          id="champ-tache"
+          placeholder="Ajouter une tâche…"
+          autocomplete="off"
+        />
+        <button type="submit">Ajouter</button>
+      </form>
+      <p id="erreur" class="erreur" role="alert"></p>
+
+      <nav class="filtres" aria-label="Filtres">
+        <button class="filtre actif" data-filtre="toutes">Toutes</button>
+        <button class="filtre" data-filtre="actives">Actives</button>
+        <button class="filtre" data-filtre="terminees">Terminées</button>
+      </nav>
+
+      <section>
+        <ul id="liste" class="liste"></ul>
+        <p id="vide" class="vide">Aucune tâche pour le moment.</p>
       </section>
     </main>
+
+    <script src="js/script.js"></script>
   </body>
 </html>
