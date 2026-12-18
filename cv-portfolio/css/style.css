@@ -1,0 +1,69 @@
+@import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap");
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Quicksand", system-ui, sans-serif; background: linear-gradient(160deg, #ffe4ef 0%, #f3e1ff 100%); background-attachment: fixed; color: #5a2a47; }
+
+/* ----- En-tête et navigation ----- */
+.en-tete { padding: 1rem; }
+.navigation { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.navigation a { padding: .4rem .9rem; background: #fff; border-radius: 999px; color: #d6336c; font-weight: 700; text-decoration: none; }
+.navigation a:hover { background: #ff7eb3; color: #fff; }
+.navigation button { padding: .4rem .8rem; border: 0; border-radius: 999px; background: #fff; cursor: pointer; font-size: 1rem; }
+
+.presentation { max-width: 800px; margin: 2rem auto; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; }
+.avatar { width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, #ff7eb3, #d6336c); color: #fff; font-family: "Pacifico", cursive; font-size: 3rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(214, 51, 108, .3); }
+.presentation h1 { margin: 0 0 .3rem; font-family: "Pacifico", cursive; font-weight: 400; font-size: clamp(2rem, 8vw, 3rem); color: #d6336c; }
+.titre { font-weight: 700; color: #a8618a; }
+
+/* ----- Contenu ----- */
+main { max-width: 900px; margin: 0 auto; padding: 0 1rem; }
+section { margin-bottom: 2.5rem; }
+h2 { color: #d6336c; }
+h2::before { content: "🌸 "; }
+.grille { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.carte { background: #fff; border-radius: 24px; padding: 1.2rem; box-shadow: 0 8px 22px rgba(214, 51, 108, .15); }
+.carte h3 { margin-top: 0; }
+.date { color: #a8618a; font-weight: 700; margin-bottom: 0; }
+a { color: #d6336c; font-weight: 700; }
+
+/* ----- Compétences ----- */
+.liste-competences { list-style: none; margin: 0; padding: 1.2rem; background: #fff; border-radius: 24px; }
+.liste-competences li { margin-bottom: 1rem; font-weight: 700; }
+.barre { height: 14px; margin-top: .3rem; background: #ffe0ec; border-radius: 999px; overflow: hidden; }
+.barre-remplie { height: 100%; width: 0; background: linear-gradient(90deg, #ff9ec7, #d6336c); border-radius: 999px; transition: width 1.2s ease; }
+
+/* ----- Formulaire ----- */
+form label { display: block; margin-top: .8rem; font-weight: 700; }
+form input, form textarea { width: 100%; padding: .7rem 1rem; font: inherit; border: 2px solid #ffc2d9; border-radius: 16px; background: #fff7fa; color: #5a2a47; }
+.erreur { display: block; min-height: 1.1rem; color: #c2255c; font-size: .85rem; font-weight: 700; }
+.bouton { margin-top: 1rem; padding: .8rem 1.5rem; font: inherit; font-weight: 700; color: #fff; background: linear-gradient(135deg, #ff7eb3, #d6336c); border: 0; border-radius: 999px; cursor: pointer; }
+.succes { color: #2b8a3e; font-weight: 700; }
+
+footer { text-align: center; padding: 1.5rem; color: #a8618a; }
+
+/* ----- Bouton retour en haut ----- */
+.btn-haut { position: fixed; right: 1rem; bottom: 1rem; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: #d6336c; color: #fff; font-size: 1.4rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.btn-haut.visible { opacity: 1; pointer-events: auto; }
+
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid #d6336c; outline-offset: 2px; }
+
+/* ----- Mode sombre ----- */
+body.sombre { background: #2a1630; color: #f5dce9; }
+body.sombre .carte, body.sombre .liste-competences { background: #3b2142; box-shadow: none; }
+body.sombre .navigation a, body.sombre .navigation button { background: #3b2142; color: #ffb3d1; }
+body.sombre h2, body.sombre .presentation h1, body.sombre a { color: #ff9ec7; }
+body.sombre .titre, body.sombre .date, body.sombre footer { color: #e0a8c6; }
+body.sombre form input, body.sombre form textarea { background: #2a1630; color: #f5dce9; border-color: #6b3a77; }
+body.sombre .barre { background: #5a2f63; }
+body.sombre .erreur { color: #ff8fab; }
+
+/* ----- Tablette et ordinateur ----- */
+@media (min-width: 700px) {
+  .presentation { flex-direction: row; text-align: left; }
+  .grille { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .barre-remplie, .btn-haut { transition: none; }
+  html { scroll-behavior: auto; }
+}
