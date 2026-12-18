@@ -1,0 +1,62 @@
+@import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap");
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Quicksand", system-ui, sans-serif; background: linear-gradient(160deg, #ffe4ef 0%, #f3e1ff 100%); background-attachment: fixed; color: #5a2a47; }
+
+/* ----- En-tête / navigation (mobile d'abord) ----- */
+.en-tete { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: .8rem 1rem; background: #fff; box-shadow: 0 4px 14px rgba(214, 51, 108, .15); }
+.logo { font-family: "Pacifico", cursive; font-size: 1.4rem; color: #d6336c; text-decoration: none; }
+.btn-menu { padding: .3rem .8rem; font-size: 1.5rem; background: #ffe0ec; color: #d6336c; border: 0; border-radius: 12px; cursor: pointer; }
+.menu { display: none; width: 100%; flex-direction: column; gap: .4rem; margin-top: .8rem; }
+.menu.ouvert { display: flex; }
+.menu a { padding: .6rem 1rem; border-radius: 12px; background: #fff0f6; color: #d6336c; font-weight: 700; text-decoration: none; }
+.menu a:hover { background: #ff7eb3; color: #fff; }
+
+/* ----- Contenu ----- */
+main { max-width: 1000px; margin: 0 auto; padding: 0 1rem; }
+.accueil { text-align: center; padding: 3rem 1rem; }
+.accueil h1 { font-family: "Pacifico", cursive; font-weight: 400; font-size: clamp(2rem, 8vw, 3.2rem); color: #d6336c; }
+.section { margin: 2rem 0; padding: 1.5rem; background: #fff; border-radius: 28px; box-shadow: 0 8px 22px rgba(214, 51, 108, .15); }
+.section h2 { margin-top: 0; color: #d6336c; }
+
+.bouton { display: inline-block; margin-top: 1rem; padding: .8rem 1.6rem; font: inherit; font-weight: 700; color: #fff; background: linear-gradient(135deg, #ff7eb3, #d6336c); border: 0; border-radius: 999px; text-decoration: none; cursor: pointer; }
+
+/* ----- Carte des plats (Grid + survol) ----- */
+.plats { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.plat { padding: 1rem; background: #fff7fa; border-left: 6px solid #ff9ec7; border-radius: 20px; text-align: center; transition: transform .25s, box-shadow .25s; }
+.plat:hover { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(214, 51, 108, .25); }
+.image-plat { margin: 0; font-size: 3.5rem; }
+.plat h3 { margin: .3rem 0; }
+.prix { font-size: 1.3rem; font-weight: 700; color: #d6336c; }
+
+/* ----- Formulaire ----- */
+.formulaire label { display: block; margin-top: .8rem; font-weight: 700; }
+.formulaire input { width: 100%; padding: .7rem 1rem; font: inherit; border: 2px solid #ffc2d9; border-radius: 16px; background: #fff7fa; color: #5a2a47; }
+.erreur { display: block; min-height: 1.1rem; color: #c2255c; font-size: .85rem; font-weight: 700; }
+.succes { color: #2b8a3e; font-weight: 700; }
+
+/* ----- Pied de page ----- */
+.pied { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; padding: 1.5rem; background: #fff; text-align: center; }
+.pied h2 { margin: 0 0 .5rem; font-size: 1.2rem; color: #d6336c; }
+.pied p { margin: .2rem 0; }
+
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #d6336c; outline-offset: 2px; }
+
+/* ----- Tablette ----- */
+@media (min-width: 600px) {
+  .plats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ----- Ordinateur : barre horizontale, pas de hamburger ----- */
+@media (min-width: 800px) {
+  .btn-menu { display: none; }
+  .menu { display: flex; flex-direction: row; width: auto; margin-top: 0; }
+  .plats { grid-template-columns: repeat(3, 1fr); }
+  .pied { flex-direction: row; justify-content: space-around; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plat { transition: none; }
+  html { scroll-behavior: auto; }
+}
