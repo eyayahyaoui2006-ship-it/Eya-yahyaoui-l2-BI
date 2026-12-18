@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV – Eya Yahyaoui</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="en-tete" id="accueil">
+    <nav class="navigation" aria-label="Navigation principale">
+      <a href="#formation">Formation</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact">Contact</a>
+      <button type="button" id="btn-theme" aria-label="Changer de thème">🌙</button>
+    </nav>
+
+    <div class="presentation">
+      <div class="avatar" aria-hidden="true">EY</div>
+      <div>
+        <h1>Eya Yahyaoui</h1>
+        <p class="titre">Étudiante en L2 Business Intelligence – ESEN La Manouba</p>
+        <p>Passionnée par les données et le développement web, j'apprends à créer des sites clairs, jolis et utiles.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="formation">
+      <h2>Formation</h2>
+      <div class="grille">
+        <article class="carte">
+          <h3>Licence Business Intelligence (L2)</h3>
+          <p>ESEN – École Supérieure de l'Économie Numérique, La Manouba</p>
+          <p class="date">2025 – 2027</p>
+        </article>
+        <article class="carte">
+          <h3>Baccalauréat</h3>
+          <p>Lycée (à compléter avec ta section)</p>
+          <p class="date">2024</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experiences">
+      <h2>Expériences / Stages</h2>
+      <div class="grille">
+        <article class="carte">
+          <h3>Mini-projets web universitaires</h3>
+          <p>Réalisation de 5 projets HTML, CSS et JavaScript, publiés avec GitHub Pages.</p>
+          <p class="date">2026</p>
+        </article>
+        <article class="carte">
+          <h3>Stage</h3>
+          <p>À compléter quand tu auras un stage ou une expérience.</p>
+          <p class="date">—</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="competences">
+      <h2>Compétences</h2>
+      <ul class="liste-competences">
+        <li>
+          <span>HTML5</span>
+          <div class="barre"><div class="barre-remplie" data-niveau="80"></div></div>
+        </li>
+        <li>
+          <span>CSS3</span>
+          <div class="barre"><div class="barre-remplie" data-niveau="75"></div></div>
+        </li>
+        <li>
+          <span>JavaScript</span>
+          <div class="barre"><div class="barre-remplie" data-niveau="60"></div></div>
+        </li>
+        <li>
+          <span>Git / GitHub</span>
+          <div class="barre"><div class="barre-remplie" data-niveau="60"></div></div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="projets">
+      <h2>Projets</h2>
+      <div class="grille">
+        <article class="carte"><h3>🍽️ Restaurant</h3><p>Site vitrine avec menu hamburger.</p><a href="../restaurant/index.html">Voir le projet</a></article>
+        <article class="carte"><h3>✅ To-Do List</h3><p>Gestion de tâches avec sauvegarde.</p><a href="../todo-list/index.html">Voir le projet</a></article>
+        <article class="carte"><h3>🔄 Convertisseur</h3><p>Longueur, masse et température.</p><a href="../convertisseur/index.html">Voir le projet</a></article>
+        <article class="carte"><h3>✊ Pierre-Feuille-Ciseaux</h3><p>Jeu contre l'ordinateur.</p><a href="../pierre-feuille-ciseaux/index.html">Voir le projet</a></article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <form id="form-contact" class="carte" novalidate>
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" name="nom">
+        <span class="erreur" id="erreur-nom"></span>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email">
+        <span class="erreur" id="erreur-email"></span>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+        <span class="erreur" id="erreur-message"></span>
+
+        <button type="submit" class="bouton">Envoyer</button>
+        <p class="succes" id="succes" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Eya Yahyaoui – ESEN La Manouba</p>
+  </footer>
+
+  <button type="button" id="btn-haut" class="btn-haut" aria-label="Retour en haut">↑</button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
